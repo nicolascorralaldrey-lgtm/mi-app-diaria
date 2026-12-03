@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0a0a0f;color:#fff;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+.v{display:none;height:100%;flex-direction:column;padding:18px 16px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a49cff;margin-bottom:4px}
+h1{font-size:22px;line-height:1.15;margin-bottom:14px}
+.stage{position:relative;flex:none;aspect-ratio:4/3;width:100%;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 10px 40px rgba(108,99,255,.25),0 0 0 1px #2a2640}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
+.stage .b{opacity:0}
+.stage.f .a{opacity:0}.stage.f .b{opacity:1}
+.ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#666;font-size:13px}
+.ctl{display:flex;gap:8px;margin-top:14px}
+.ctl div{flex:1;text-align:center;padding:11px 0;border-radius:14px;background:#17171f;border:1px solid #26262f;font-size:13px;font-weight:600}
+.ctl .on{background:linear-gradient(135deg,#7b6cff,#5a48f0);border-color:transparent}
+.tip{margin-top:12px;color:#8e8e99;font-size:12px;text-align:center}
+#R{align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 40%,#1e1840 0%,#0a0a0f 70%)}
+#R .sh{width:230px;height:230px;animation:pop 1s cubic-bezier(.2,1.6,.4,1) both,fl 3s ease-in-out 1s infinite}
+#R .ray{position:absolute;width:520px;height:520px;left:50%;top:42%;margin:-260px 0 0 -260px;background:conic-gradient(from 0deg,transparent 0 10deg,rgba(255,255,255,.045) 10deg 20deg,transparent 20deg 40deg,rgba(255,255,255,.045) 40deg 50deg,transparent 50deg 70deg,rgba(255,255,255,.045) 70deg 80deg,transparent 80deg 100deg,rgba(255,255,255,.045) 100deg 110deg,transparent 110deg 130deg,rgba(255,255,255,.045) 130deg 140deg,transparent 140deg 160deg,rgba(255,255,255,.045) 160deg 170deg,transparent 170deg 190deg,rgba(255,255,255,.045) 190deg 200deg,transparent 200deg 220deg,rgba(255,255,255,.045) 220deg 230deg,transparent 230deg 250deg,rgba(255,255,255,.045) 250deg 260deg,transparent 260deg 280deg,rgba(255,255,255,.045) 280deg 290deg,transparent 290deg 310deg,rgba(255,255,255,.045) 310deg 320deg,transparent 320deg 340deg,rgba(255,255,255,.045) 340deg 350deg,transparent 350deg);border-radius:50%;animation:spin 14s linear infinite;pointer-events:none}
+#R .up{font-size:13px;letter-spacing:.3em;color:#ffd45a;font-weight:800;animation:in .6s .5s both}
+#R .nm{font-size:40px;font-weight:900;margin:6px 0 4px;animation:in .6s .7s both}
+#R .ex{color:#b9b9c6;font-size:14px;animation:in .6s .9s both}
+#R .from{margin-top:16px;font-size:13px;color:#8e8e99;animation:in .6s 1.1s both}
+@keyframes pop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cf{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style></head><body>
+<div class="v" id="V"><div class="tag">Técnica · vídeo guía</div><h1 id="vt"></h1>
+<div class="stage" id="st"><div class="ld" id="ld">Cargando…</div><img class="a" id="i0" alt=""><img class="b" id="i1" alt=""></div>
+<div class="ctl"><div id="bn" class="on">Normal</div><div id="bl">Lento</div><div id="bp">Pausa</div></div>
+<div class="tip">Fase inicial y final del movimiento en bucle. Controla la bajada y no rebotes.</div></div>
+<div class="v" id="R"><div class="ray"></div><div class="sh" id="rs"></div><div class="up">¡NUEVO RANGO!</div><div class="nm" id="rn"></div><div class="ex" id="re"></div><div class="from" id="rf"></div></div>
+<script>
+function escudo(r,id){
+var P=[["#b9bec6","#5a5f67","#3a3d43","#d9dde2"],["#f1b27a","#9a5523","#5e3212","#ffd2a6"],["#ffffff","#9aa4b3","#5d6673","#ffffff"],["#fff0a0","#d79a12","#7d5404","#fff6c8"],["#8ff7d6","#14a07b","#075a45","#d6fff2"],["#a9c6ff","#2f5be6","#16308a","#e3ecff"],["#f2c2ff","#8b2cf0","#3f0c80","#ffe08a"]][r];
+var g="g"+id+"_"+r,h="h"+id+"_"+r,s="";
+s+='<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><defs>';
+s+='<linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+P[0]+'"/><stop offset="1" stop-color="'+P[1]+'"/></linearGradient>';
+s+='<linearGradient id="'+h+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+P[3]+'"/><stop offset="1" stop-color="'+P[1]+'"/></linearGradient>';
+s+='<radialGradient id="a'+g+'"><stop offset="0" stop-color="'+P[0]+'" stop-opacity=".55"/><stop offset="1" stop-color="'+P[0]+'" stop-opacity="0"/></radialGradient></defs>';
+if(r>=3) s+='<circle cx="80" cy="82" r="76" fill="url(#a'+g+')"/>';
+if(r>=4){
+ var w='';
+ for(var k=0;k<5;k++){var y=46+k*12,l=40-k*6,t=-14+k*4;w+='<path d="M46 '+y+' C'+(46-l*0.5)+' '+(y-8)+' '+(46-l)+' '+(y+t-2)+' '+(46-l)+' '+(y+t)+' C'+(46-l*0.6)+' '+(y+t+9)+' '+(46-l*0.2)+' '+(y+9)+' 46 '+(y+9)+'Z"/>';}
+ s+='<g fill="url(#'+h+')" stroke="'+P[2]+'" stroke-width="1.5">'+w+'</g>';
+ s+='<g transform="translate(160 0) scale(-1 1)" fill="url(#'+h+')" stroke="'+P[2]+'" stroke-width="1.5">'+w+'</g>';
+}
+if(r>=5){
+ var lf='';
+ lf+='<path d="M76 146 C56 142 40 128 36 106" fill="none" stroke="#c9a032" stroke-width="2"/>';for(var k=0;k<6;k++){var a=(98+k*13)*Math.PI/180,x=80+60*Math.cos(a)-2,y=86+58*Math.sin(a)*0.98;lf+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="8" ry="3.4" transform="rotate('+(98+k*13+55)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>';}
+ s+='<g fill="#f4d36b" stroke="#8a6410" stroke-width="1">'+lf+'</g><g transform="translate(160 0) scale(-1 1)" fill="#f4d36b" stroke="#8a6410" stroke-width="1">'+lf+'</g>';
+}
+s+='<path d="M80 22 L120 34 V72 C120 102 104 124 80 138 C56 124 40 102 40 72 V34 Z" fill="'+P[2]+'"/>';
+s+='<path d="M80 26 L116 37 V72 C116 99 101 119 80 132 C59 119 44 99 44 72 V37 Z" fill="url(#'+g+')"/>';
+s+='<path d="M80 33 L109 42 V72 C109 95 97 112 80 123 C63 112 51 95 51 72 V42 Z" fill="none" stroke="'+P[3]+'" stroke-opacity=".7" stroke-width="2"/>';
+s+='<path d="M80 26 L116 37 V60 C100 52 62 52 44 60 V37 Z" fill="#fff" opacity=".18"/>';
+var E=['<circle cx="80" cy="80" r="15" fill="none" stroke-width="6"/>',
+'<path d="M64 102 L80 56 L96 102 H85 L80 85 L75 102 Z"/>',
+'<path d="M62 58 l4 -4 30 30 4 -2 2 2 -6 6 6 6 -3 3 -6 -6 -6 6 -2 -2 2 -4z M98 58 l-4 -4 -30 30 -4 -2 -2 2 6 6 -6 6 3 3 6 -6 6 6 2 -2 -2 -4z"/>',
+'<path d="M86 52 L64 84 H78 L72 108 L98 72 H84 L92 52 Z"/>',
+'<path d="M58 104 L74 64 L82 78 L90 62 L104 104 Z"/><path d="M74 64 L78 74 L70 74 Z M90 62 L95 74 L86 72 Z" fill="#fff" opacity=".5"/>',
+'<path d="M80 54 L104 68 H56 Z M60 72 h6 v24 h-6z M71 72 h6 v24 h-6z M83 72 h6 v24 h-6z M94 72 h6 v24 h-6z M56 98 h48 v6 h-48z"/>',
+'<path d="M77 66 h6 v42 h-6z M64 56 q-2 18 13 22 v-5 q-9 -3 -8 -17 l3 3z M96 56 q2 18 -13 22 v-5 q9 -3 8 -17 l-3 3z M80 48 l6 12 h-12 z"/>'][r];
+s+='<g fill="'+P[2]+'" stroke="'+P[2]+'" opacity=".92">'+E+'</g>';
+if(r>=1&&r<=3){for(var k=0;k<r;k++){var x=80+(k-(r-1)/2)*14;s+='<path transform="translate('+x+' 14)" d="M0 -6 L1.8 -1.8 6 -1.8 2.6 1 3.8 5.6 0 3 -3.8 5.6 -2.6 1 -6 -1.8 -1.8 -1.8Z" fill="'+P[0]+'" stroke="'+P[2]+'" stroke-width=".8"/>';}}
+if(r==6) s+='<path d="M62 22 L66 6 L73 16 L80 2 L87 16 L94 6 L98 22 Z" fill="#ffd45a" stroke="#8a5a00" stroke-width="1.5"/><circle cx="80" cy="2" r="2.5" fill="#fff6c8"/>';
+s+='</svg>';
+return s;
+}
+
+var RN=["Mortal","Espartano","Héroe","Semidiós","Titán","Olímpico","Inmortal"];
+var RC=["#8d939b","#c27a3e","#d6dce4","#f0b92a","#2fd3a4","#4f7dff","#a64dff"];
+var NAMES=["Press banca con barra","Press inclinado con barra","Press banca con mancuernas","Press inclinado con mancuernas","Press de pecho en máquina","Press inclinado en máquina","Contractor (pec deck)","Aperturas con mancuernas","Cruce de poleas","Fondos lastrados","Dominadas lastradas","Jalón al pecho","Jalón agarre estrecho","Remo con barra","Remo con mancuerna","Remo en máquina","Remo en polea baja","Pullover en polea","Peso muerto","Hiperextensiones lastradas","Sentadilla con barra","Prensa de piernas","Hack squat","Sentadilla búlgara con mancuernas","Zancadas con mancuernas","Extensión de cuádriceps","Curl femoral tumbado","Curl femoral sentado","Peso muerto rumano","Hip thrust","Abductores en máquina","Aductores en máquina","Gemelos en máquina","Press militar con barra","Press de hombro con mancuernas","Press de hombro en máquina","Elevaciones laterales con mancuernas","Elevaciones laterales en polea","Elevaciones laterales en máquina","Pájaros con mancuernas","Posterior en máquina","Face pull","Encogimientos con mancuernas","Curl con barra","Curl con barra Z","Curl con mancuernas","Curl martillo","Curl predicador en máquina","Curl en polea","Extensión de tríceps en polea","Press francés","Extensión de tríceps sobre la cabeza","Fondos en máquina","Patada de tríceps","Crunch en máquina","Crunch en polea","Rotación en polea (leñador)","Elevación de piernas lastrada","Press Pallof"];var IDS=["Barbell_Bench_Press_-_Medium_Grip","Barbell_Incline_Bench_Press_-_Medium_Grip","Dumbbell_Bench_Press","Incline_Dumbbell_Press","Leverage_Chest_Press","Leverage_Incline_Chest_Press","Butterfly","Dumbbell_Flyes","Cable_Crossover","Dips_-_Chest_Version","Weighted_Pull_Ups","Wide-Grip_Lat_Pulldown","Close-Grip_Front_Lat_Pulldown","Bent_Over_Barbell_Row","One-Arm_Dumbbell_Row","Leverage_High_Row","Seated_Cable_Rows","Straight-Arm_Pulldown","Barbell_Deadlift","Hyperextensions_Back_Extensions","Barbell_Full_Squat","Leg_Press","Hack_Squat","Split_Squat_with_Dumbbells","Dumbbell_Lunges","Leg_Extensions","Lying_Leg_Curls","Seated_Leg_Curl","Romanian_Deadlift","Barbell_Hip_Thrust","Thigh_Abductor","Thigh_Adductor","Standing_Calf_Raises","Standing_Military_Press","Dumbbell_Shoulder_Press","Machine_Shoulder_Military_Press","Side_Lateral_Raise","Cable_Seated_Lateral_Raise","Lateral_Raise_-_With_Bands","Seated_Bent-Over_Rear_Delt_Raise","Reverse_Machine_Flyes","Face_Pull","Dumbbell_Shrug","Barbell_Curl","EZ-Bar_Curl","Dumbbell_Bicep_Curl","Hammer_Curls","Machine_Preacher_Curls","Standing_Biceps_Cable_Curl","Triceps_Pushdown","EZ-Bar_Skullcrusher","Cable_Rope_Overhead_Triceps_Extension","Dip_Machine","Tricep_Dumbbell_Kickback","Ab_Crunch_Machine","Cable_Crunch","Standing_Cable_Wood_Chop","Hanging_Leg_Raise","Pallof_Press"];
+var BASE="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
+function q(k){var h=decodeURIComponent((location.hash||"").replace(/^#/,""));var m=h.match(new RegExp("(?:^|[&])"+k+"=([^&]*)"));return m?m[1]:"";}
+var tm=null,vel=900;
+function loop(){clearInterval(tm);if(vel)tm=setInterval(function(){document.getElementById("st").classList.toggle("f");},vel);}
+function sel(id,v){["bn","bl","bp"].forEach(function(x){document.getElementById(x).classList.toggle("on",x===id)});vel=v;loop();}
+function show(){
+var m=q("m"),n=q("n");if(/^\d+$/.test(n))n=NAMES[parseInt(n,10)-1]||"";
+document.getElementById("V").style.display="none";document.getElementById("R").style.display="none";
+if(m==="r"){
+ var r=Math.max(0,Math.min(6,parseInt(q("r"),10)||0)),a=parseInt(q("a"),10);
+ var R=document.getElementById("R");R.style.display="flex";
+ document.getElementById("rs").innerHTML=escudo(r,"x");
+ var nm=document.getElementById("rn");nm.textContent=RN[r];nm.style.color=RC[r];nm.style.textShadow="0 0 24px "+RC[r];
+ document.getElementById("re").textContent=n;
+ document.getElementById("rf").textContent=(a>=0&&a<r)?("Antes: "+RN[a]+"  →  Ahora: "+RN[r]):"Primer rango desbloqueado";
+ for(var k=0;k<40;k++){var c=document.createElement("div");c.className="cf";c.style.left=Math.random()*100+"%";c.style.background=[RC[r],"#ffd45a","#fff","#7b6cff"][k%4];c.style.animationDuration=(1.8+Math.random()*1.6)+"s";c.style.animationDelay=(Math.random()*.8)+"s";R.appendChild(c);}
+}else{
+ document.getElementById("V").style.display="flex";
+ document.getElementById("vt").textContent=n||"Ejercicio";
+ var i=NAMES.indexOf(n),i0=document.getElementById("i0"),i1=document.getElementById("i1"),ld=document.getElementById("ld");
+ if(i<0){ld.textContent="No hay vídeo para este ejercicio todavía";i0.style.display=i1.style.display="none";return;}
+ i0.onload=function(){ld.style.display="none"};i0.onerror=function(){ld.textContent="Sin conexión: no se pudo cargar la animación"};
+ i0.src=BASE+IDS[i]+"/0.jpg";i1.src=BASE+IDS[i]+"/1.jpg";sel("bn",900);
+}}
+document.getElementById("bn").onclick=function(){sel("bn",900)};
+document.getElementById("bl").onclick=function(){sel("bl",1700)};
+document.getElementById("bp").onclick=function(){sel("bp",0)};
+window.addEventListener("hashchange",show);show();
+</script></body></html>
