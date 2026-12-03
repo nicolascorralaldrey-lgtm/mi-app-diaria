@@ -26,8 +26,11 @@ h1{font-size:22px;line-height:1.15;margin-bottom:14px}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .cf{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.rk{display:none;align-items:center;gap:8px;margin:-6px 0 12px;font-weight:800;font-size:15px}.rk svg{width:34px;height:34px;flex:none}.rk.lk{color:#9a97b0;font-weight:700;font-size:13px}
+.c #V{display:grid!important;grid-template-columns:56% 1fr;grid-template-rows:auto auto 1fr;gap:6px 12px;padding:10px 12px;align-content:start}
+.c .tag,.c .ctl,.c .tip{display:none}.c .stage{grid-column:1;grid-row:1/4;border-radius:14px}.c h1{grid-column:2;grid-row:1;font-size:15px;margin:2px 0 0}.c .rk{grid-column:2;grid-row:2;margin:0;font-size:13px;flex-wrap:wrap}.c .rk svg{width:28px;height:28px}
 </style></head><body>
-<div class="v" id="V"><div class="tag">Técnica · vídeo guía</div><h1 id="vt"></h1>
+<div class="v" id="V"><div class="tag">Técnica · vídeo guía</div><h1 id="vt"></h1><div class="rk" id="vk"></div>
 <div class="stage" id="st"><div class="ld" id="ld">Cargando…</div><img class="a" id="i0" alt=""><img class="b" id="i1" alt=""></div>
 <div class="ctl"><div id="bn" class="on">Normal</div><div id="bl">Lento</div><div id="bp">Pausa</div></div>
 <div class="tip">Fase inicial y final del movimiento en bucle. Controla la bajada y no rebotes.</div></div>
@@ -79,7 +82,7 @@ var tm=null,vel=900;
 function loop(){clearInterval(tm);if(vel)tm=setInterval(function(){document.getElementById("st").classList.toggle("f");},vel);}
 function sel(id,v){["bn","bl","bp"].forEach(function(x){document.getElementById(x).classList.toggle("on",x===id)});vel=v;loop();}
 function show(){
-var m=q("m"),n=q("n");if(/^\d+$/.test(n))n=NAMES[parseInt(n,10)-1]||"";
+var m=q("m"),n=q("n");document.body.classList.toggle("c",q("c")==="1");if(/^\d+$/.test(n))n=NAMES[parseInt(n,10)-1]||"";
 document.getElementById("V").style.display="none";document.getElementById("R").style.display="none";
 if(m==="r"){
  var r=Math.max(0,Math.min(6,parseInt(q("r"),10)||0)),a=parseInt(q("a"),10);
@@ -91,7 +94,7 @@ if(m==="r"){
  for(var k=0;k<40;k++){var c=document.createElement("div");c.className="cf";c.style.left=Math.random()*100+"%";c.style.background=[RC[r],"#ffd45a","#fff","#7b6cff"][k%4];c.style.animationDuration=(1.8+Math.random()*1.6)+"s";c.style.animationDelay=(Math.random()*.8)+"s";R.appendChild(c);}
 }else{
  document.getElementById("V").style.display="flex";
- document.getElementById("vt").textContent=n||"Ejercicio";
+ document.getElementById("vt").textContent=n||"Ejercicio";var vk=document.getElementById("vk"),kk=q("k");vk.className="rk";if(kk!==""&&parseInt(kk,10)>=0){var k=Math.min(6,parseInt(kk,10));vk.style.display="flex";vk.innerHTML=escudo(k,"k")+"<span style=\"color:"+RC[k]+"\">"+RN[k]+"</span>";}else if(kk==="-1"){vk.style.display="flex";vk.className="rk lk";vk.textContent="\uD83D\uDD12 Rango bloqueado: "+(q("L")||"0")+"/3 ejercicios de "+(q("g")||"este grupo");}else if(q("c")==="1"){vk.style.display="flex";vk.className="rk lk";vk.textContent="Sin marca todavía";}else{vk.style.display="none";}
  var i=NAMES.indexOf(n),i0=document.getElementById("i0"),i1=document.getElementById("i1"),ld=document.getElementById("ld");
  if(i<0){ld.textContent="No hay vídeo para este ejercicio todavía";i0.style.display=i1.style.display="none";return;}
  i0.onload=function(){ld.style.display="none"};i0.onerror=function(){ld.textContent="Sin conexión: no se pudo cargar la animación"};
