@@ -93,7 +93,7 @@ e.style.fill=r<0?SIN:RANGOS[r][1]; e.classList.toggle("sel",k===sel);}
 function ficha(k){
 sel=k; pintar();
 var r=rangoMus(k),c=document.getElementById("card"),h="<h3>"+NOMBRES[k]+"</h3>";
-if(r<0){h+='<div class="r">Sin marcas todavía</div><div class="hint">Registra series en Fuerza de algún ejercicio de '+NOMBRES[k].toLowerCase()+' para desbloquear esta zona</div>';}
+if(r<0){h+='<div class="r">Sin rango todavía</div><div class="hint">Para desbloquear esta zona necesitas marcas en al menos 3 ejercicios distintos de su grupo muscular (pecho, espalda, pierna, hombro, brazo o core). Puedes registrarlos en Fuerza.</div>';}
 else{
 h='<div class="cs"><div class="sh">'+escudo(r,"c")+'</div><div style="flex:1">'+h;
 h+='<div class="r">'+RANGOS[r][0]+(r<6?' · siguiente: '+RANGOS[r+1][0]:' · rango máximo')+'</div>';
